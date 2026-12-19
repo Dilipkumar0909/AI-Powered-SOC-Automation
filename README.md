@@ -90,16 +90,16 @@ Dilip Kumar
 ## Project Architecture
 
 ```mermaid
-flowchart TD
-    A[Windows Security Logs] --> B[CSV Export]
-    B --> C[Splunk SIEM]
-    C --> D[SPL Detection Rules]
-    D --> E[Python SOAR Playbook]
-    E --> F[Incident Report]
-    F --> G[Gemini AI Investigation]
-    G --> H[Human Analyst Validation]
-    H --> I[Incident Closure]
+graph TD
+    A[Windows Security Logs] --> B[Splunk SIEM]
+    B --> C[Detection Rules]
+    C --> D[Python SOAR Playbook]
+    D --> E[Gemini AI Investigation]
+    E --> F[Human Analyst Validation]
+    F --> G[Incident Closure]
 ```
+
+
 ## How to Run
 
 1. Clone or download this repository.
