@@ -1,0 +1,13 @@
+"timestamp","event_id","record_id","endpoint","target_user","source_ip","logon_type","status","substatus","process","logon_process"
+"2026-12-19T19:44:35.4797141+05:30","4624","16254180","Windows-Lab","soc_lab","::1","2",,,"C:\Windows\System32\svchost.exe",
+"2026-12-19T19:44:04.3927172+05:30","4624","16254175","Windows-Lab","soc_lab","::1","2",,,"C:\Windows\System32\svchost.exe",
+"2026-12-19T19:43:44.3578924+05:30","4624","16254170","Windows-Lab","soc_lab","::1","2",,,"C:\Windows\System32\svchost.exe",
+"2026-12-19T19:43:32.5380835+05:30","4624","16254165","Windows-Lab","soc_lab","::1","2",,,"C:\Windows\System32\svchost.exe",
+"2026-12-19T19:42:34.1950322+05:30","4624","16254131","Windows-Lab","soc_lab","::1","2",,,"C:\Windows\System32\svchost.exe",
+"2026-12-19T19:37:06.2332498+05:30","4625","16254121","Windows-Lab","soc_lab","::1","2","0xc000006d","0xc000006a","C:\Windows\System32\svchost.exe",
+"2026-12-19T19:36:58.0973228+05:30","4625","16254118","Windows-Lab","soc_lab","::1","2","0xc000006d","0xc000006a","C:\Windows\System32\svchost.exe",
+"2026-12-19T19:35:48.4259004+05:30","4625","16254114","Windows-Lab","soc_lab","::1","2","0xc000006d","0xc000006a","C:\Windows\System32\svchost.exe",
+"2026-12-19T19:32:02.0694775+05:30","4625","16254112","Windows-Lab","soc_lab","::1","2","0xc000006d","0xc000006a","C:\Windows\System32\svchost.exe",
+"2026-12-19T19:31:34.2349001+05:30","4625","16254110","Windows-Lab","soc_lab","::1","2","0xc000006d","0xc000006a","C:\Windows\System32\svchost.exe",
+"2026-12-19T19:31:26.3158866+05:30","4625","16254108","Windows-Lab","soc_lab","::1","2","0xc000006d","0xc000006a","C:\Windows\System32\svchost.exe",
+"2026-12-19T19:24:08.4281329+05:30","4625","16254105","Windows-Lab","soclab","::1","2","0xc000006d","0xc0000064","C:\Windows\System32\svchost.exe",
