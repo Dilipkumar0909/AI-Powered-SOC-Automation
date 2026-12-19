@@ -1,0 +1,43 @@
+# SOC Incident Closure Report
+
+**Incident ID:** SOC-INC-001  
+**Date:** 19 December 2026  
+**Incident Type:** Suspected Brute-Force Authentication  
+**Endpoint:** Windows-Lab  
+**Target Account:** soc_lab  
+**Source IP:** ::1 (IPv6 Loopback)  
+**MITRE ATT&CK:** T1110.001 – Password Guessing
+
+## Investigation Evidence
+
+- Total authentication events: 12
+- Failed authentication events: 7
+- Incorrect password attempts: 6
+- Invalid username attempts: 1
+- Successful authentication events: 5
+- High-severity detection matches: 5
+- Grouped investigations: 1
+- Initial automated risk score: 70/100
+
+## AI Validation
+
+The AI correctly identified the suspicious authentication pattern, source IP classification and MITRE ATT&CK technique.
+
+Human review identified inaccurate event interpretation, insufficient evidence for password spraying and ambiguous false-positive classification.
+
+## Root Cause
+
+Authorized authentication testing and password troubleshooting performed within a controlled SOC home lab.
+
+## Final Assessment
+
+**Initial Severity:** High  
+**Final Assessed Risk:** Low  
+**Classification:** Benign Positive – Authorized Security Simulation  
+**Account Compromise:** Not established  
+**Containment Required:** No  
+**Incident Status:** Closed following human analyst validation
+
+## Lessons Learned
+
+AI-assisted investigation can support security operations, but its findings must be validated against original evidence. Automated risk scores and AI recommendations must not independently authorize disruptive containment actions.

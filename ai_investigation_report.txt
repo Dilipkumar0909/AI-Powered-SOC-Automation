@@ -1,0 +1,38 @@
+﻿**SOC Analyst Incident Review**
+
+### 1. Incident Summary
+The Security Operations Center detected 5 authentication attempts targeting the local account `soc_lab` on endpoint `Windows-Lab`, originating from the local loopback address (`::1`). This event followed a recorded prior history of 6 failed authentication attempts. A successful authentication event was recorded following the failures.
+
+### 2. Identify Suspicious Indicators
+*   **Failed Authentication Followed by Success:** Repeated authentication failures preceding a successful logon, which commonly indicates a brute-force or password-spraying pattern.
+*   **Detection Trigger:** Rule engine match (5 detection matches, risk score 70/100).
+
+### 3. Explain the MITRE ATT&CK Technique
+*   **Technique:** T1110.001 (Brute Force: Password Guessing)
+*   **Explanation:** Adversaries use password guessing techniques to systematically try multiple passwords against a specific account (or multiple accounts) in an attempt to gain unauthorized access. Sub-technique .001 specifically covers cases where adversaries iterate through a list of common passwords or guess credentials iteratively.
+
+### 4. Evaluate the Assigned Severity
+*   **Assigned Severity:** High (Risk Score: 70/100)
+*   **Evaluation:** The high severity is driven by heuristic rules reacting to the sequence of failed logins culminating in a successful login. However, as noted in the environment context, high severity does not inherently prove account compromise, especially given the local source IP.
+
+### 5. Identify Possible Benign Explanations
+*   **User Error:** A legitimate user of the `Windows-Lab` endpoint mistyped their password several times before successfully recalling and entering the correct credentials.
+*   **Local Service / Script Misconfiguration:** A locally running scheduled task, background service, or automated script configured with an outdated password for the `soc_lab` account, which was subsequently updated or resolved.
+*   **Loopback Origin:** The source IP `::1` indicates the activity originated locally on the machine itself, rather than across a network perimeter, which reduces the likelihood of external remote adversary activity (though local malware remains a possibility).
+
+### 6. Determine Whether Account Compromise is Established
+*   **Compromise Established:** No. 
+*   **Reasoning:** The evidence confirms a sequence of failed logins followed by a successful login from the localhost IP (`::1`). While suspicious, this pattern alone does not differentiate between a human user correcting a typo, a misconfigured local service, or malicious credential guessing. Additional telemetry is required to confirm unauthorized access.
+
+### 7. Recommend Additional Investigation Steps
+*   **Examine Raw Event Logs:** Query Windows Security Event Logs for Event ID 4625 (failed logon) and Event ID 4624 (successful logon) to extract the Logon Type, Process Name, and Workstation Name associated with the `soc_lab` account activity.
+*   **Analyze Surrounding Activity:** Check for concurrent process execution (Event ID 4688) around the timestamp of the successful logon to identify if an interactive shell, script, or unusual utility was spawned.
+*   **Interview the User/Owner:** Verify with the designated owner of the `soc_lab` account whether they were actively logging in or testing scripts at the time of the alert.
+
+### 8. Recommend Containment Only When Justified
+*   **Containment Status:** Not justified at this time. 
+*   **Justification:** Current evidence is limited to heuristic alerts originating from the local loopback interface (`::1`). Disruptive actions (such as disabling the account or isolating the host) are not justified without confirming malicious intent or unauthorized access via deeper log analysis. *(Note: Execution of any disruptive containment actions would require human approval).*
+
+### 9. Final Incident Classification
+*   **Classification:** **Benign Positive / Requires Further Verification (False Positive / Authorized Administrative Activity pending review)**
+*   **Summary:** The incident represents a localized authentication pattern matching brute-force heuristics (T1110.001), but lacks external indicators of compromise due to the `::1` source. Classified as a localized anomaly pending validation of Windows Security Event logs.

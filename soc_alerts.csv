@@ -1,0 +1,6 @@
+"_time",endpoint,"target_user","source_ip","prior_failures",alert,severity,mitre
+"2026-12-19T14:12:34.195+0000","Windows-Lab","soc_lab","::1",6,"Possible Account Compromise",High,"T1110.001"
+"2026-12-19T14:13:32.538+0000","Windows-Lab","soc_lab","::1",6,"Possible Account Compromise",High,"T1110.001"
+"2026-12-19T14:13:44.357+0000","Windows-Lab","soc_lab","::1",6,"Possible Account Compromise",High,"T1110.001"
+"2026-12-19T14:14:04.392+0000","Windows-Lab","soc_lab","::1",6,"Possible Account Compromise",High,"T1110.001"
+"2026-12-19T14:14:35.479+0000","Windows-Lab","soc_lab","::1",6,"Possible Account Compromise",High,"T1110.001"

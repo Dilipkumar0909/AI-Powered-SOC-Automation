@@ -1,0 +1,29 @@
+
+========== SOC INCIDENT REPORT ==========
+
+Endpoint: Windows-Lab
+Target Account: soc_lab
+Source IP: ::1
+IP Classification: Localhost
+
+Detection Matches: 5
+Maximum Prior Failures: 6
+MITRE ATT&CK: T1110.001
+
+Risk Score: 70/100
+Severity: High
+
+Finding:
+Successful authentication following
+repeated failed login attempts.
+
+Recommended Actions:
+1. Verify whether activity was authorized.
+2. Review Windows events 4624 and 4625.
+3. Validate the source and target account.
+4. Escalate if unauthorized activity is found.
+
+Incident Status: Pending Analyst Review
+Automatic Response: Disabled
+
+=========================================
