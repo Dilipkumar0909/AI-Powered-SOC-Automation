@@ -1,0 +1,7 @@
+index=main source="windows_auth.csv" event_id=4625 substatus="0xc000006a"
+| dedup endpoint record_id
+| sort 0 _time
+| streamstats time_window=5m count AS failed_attempts BY endpoint target_user source_ip
+| where failed_attempts>=3
+| eval alert="Suspected Brute Force",severity="Medium",mitre="T1110.001"
+| table _time endpoint target_user source_ip failed_attempts alert severity mitre
