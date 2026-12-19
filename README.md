@@ -71,32 +71,63 @@ All testing was performed in an authorized home lab. API credentials are managed
 Dilip Kumar
 ## Practical Evidence
 
-### 1. Splunk SOC Monitoring Dashboard
+### Splunk SOC Monitoring Dashboard
 
-Windows authentication monitoring, failed login detection,
-and possible account compromise detection.
+![Splunk Dashboard](screenshots/splunk_dashboard.png)
 
-![Splunk Dashboard](Screenshot%202026-12-19%20225322.png)
+### Python SOAR Automation
 
-### 2. Python SOAR Automation
+![SOAR Output](screenshots/soar_output.png)
 
-Alert correlation, IP classification, risk scoring,
-and automated incident report generation.
+### AI-Assisted Investigation
 
-![SOAR Output](Screenshot%202026-12-19%20225938.png)
+![AI Investigation](screenshots/ai_investigation_part1.png)
 
-### 3. AI-Assisted Investigation
+### Human Analyst Incident Closure
 
-Gemini AI analyzes incident evidence and provides
-investigation and response recommendations.
+![Incident Closure](screenshots/incident_closure.png)
 
-![AI Investigation](Screenshot%202026-12-19%20230923.png)
+## Project Architecture
 
-### 4. Human Analyst Incident Closure
+```mermaid
+flowchart TD
+    A[Windows Security Logs] --> B[CSV Export]
+    B --> C[Splunk SIEM]
+    C --> D[SPL Detection Rules]
+    D --> E[Python SOAR Playbook]
+    E --> F[Incident Report]
+    F --> G[Gemini AI Investigation]
+    G --> H[Human Analyst Validation]
+    H --> I[Incident Closure]
+```
+## How to Run
 
-Human validation, final risk assessment, and incident closure.
+1. Clone or download this repository.
+2. Install Python and the required dependencies.
 
-![Incident Closure](Screenshot%202026-12-19%20231051.png)
+```bash
+python -m pip install -r requirements.txt
+```
+
+3. Run the SOAR playbook.
+
+```bash
+python soar_playbook.py
+```
+
+4. Configure GEMINI_API_KEY as an environment variable
+   using your own API key.
+5. Run the AI investigator.
+
+```bash
+python ai_investigator.py
+```
+
+6. Review the generated investigation report.
+7. Validate the findings before incident closure.
+
+Never hardcode API credentials in the source code.
+Only use authorized, sanitized lab data.
 
 ## Project Results
 
