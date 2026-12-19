@@ -69,5 +69,50 @@ All testing was performed in an authorized home lab. API credentials are managed
 ## Author
 
 Dilip Kumar
+## Practical Evidence
 
+### 1. Splunk SOC Monitoring Dashboard
+
+Windows authentication monitoring, failed login detection,
+and possible account compromise detection.
+
+![Splunk Dashboard](Screenshot%202026-12-19%20225322.png)
+
+### 2. Python SOAR Automation
+
+Alert correlation, IP classification, risk scoring,
+and automated incident report generation.
+
+![SOAR Output](Screenshot%202026-12-19%20225938.png)
+
+### 3. AI-Assisted Investigation
+
+Gemini AI analyzes incident evidence and provides
+investigation and response recommendations.
+
+![AI Investigation](Screenshot%202026-12-19%20230923.png)
+
+### 4. Human Analyst Incident Closure
+
+Human validation, final risk assessment, and incident closure.
+
+![Incident Closure](Screenshot%202026-12-19%20231051.png)
+
+## Project Results
+
+- 12 Windows authentication events analyzed.
+- 7 failed and 5 successful authentication events.
+- 5 related high-severity detection matches.
+- 5 detection matches consolidated into 1 investigation.
+- 80% reduction in investigation items for this lab dataset.
+- AI-assisted investigation report generation.
+- Human-validated incident closure.
+
+## Limitations
+
+- Offline CSV-based log ingestion.
+- Manual execution of the automation pipeline.
+- Custom rule-based risk scoring.
+- AI recommendations require human validation.
+- Automatic containment is disabled.
 Aspiring SOC Analyst | Blue Team | Security Automation | AI-Assisted Cybersecurity
