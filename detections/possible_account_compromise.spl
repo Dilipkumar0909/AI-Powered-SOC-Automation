@@ -1,0 +1,8 @@
+index=main source="windows_auth.csv" (event_id=4624 OR (event_id=4625 substatus="0xc000006a"))
+| dedup endpoint record_id
+| sort 0 _time
+| eval failure=if(event_id=4625,1,0)
+| streamstats time_window=15m sum(failure) AS prior_failures BY endpoint target_user source_ip
+| where event_id=4624 AND prior_failures>=3
+| eval alert="Possible Account Compromise",severity="High",mitre="T1110.001"
+| table _time endpoint target_user source_ip prior_failures alert severity mitre
